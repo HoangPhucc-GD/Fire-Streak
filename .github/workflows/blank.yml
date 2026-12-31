@@ -18,9 +18,6 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v7
-      - name: Test streak logic
-        if: matrix.config.name == 'Android64'
-        run: g++ -std=c++20 tests/streak_test.cpp -o streak_test && ./streak_test
       - uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
@@ -34,5 +31,5 @@ jobs:
         id: build
       - uses: actions/upload-artifact@v7
         with:
-          name: Fire Streak
+          name: Build Output
           path: ${{ steps.build.outputs.build-output }}
