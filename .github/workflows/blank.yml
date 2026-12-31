@@ -18,10 +18,19 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v7
+      - name: Prepare project
+        id: project
+        shell: bash
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          mod=$(find . -name mod.json | sort -r | head -n 1)
+          if [ -z "$mod" ]; then echo "::error::mod.json not found. Upload the mod zip to the repo."; exit 1; fi
+          echo "path=$(dirname "$mod")" >> "$GITHUB_OUTPUT"
       - uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
           target: ${{ matrix.config.target }}
+          path: ${{ steps.project.outputs.path }}
   package:
     name: Package builds
     runs-on: ubuntu-latest
