@@ -22,7 +22,7 @@ jobs:
         id: project
         shell: bash
         run: |
-          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          for z in *.zip; do [ -f "$z" ] && 7z x -y "$z" > /dev/null; done
           mod=$(find . -name mod.json | sort -r | head -n 1)
           if [ -z "$mod" ]; then echo "::error::mod.json not found. Upload the mod zip to the repo."; exit 1; fi
           echo "path=$(dirname "$mod")" >> "$GITHUB_OUTPUT"
